@@ -1,0 +1,6 @@
+{
+  "name": "Rogue & Rosy",
+  "description": "An amazing, all natural, organic alcohol infused fruit jam for brunch, parties and events.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

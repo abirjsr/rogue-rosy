@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Prosa GT';
+  src: url('/fonts/ProsaGT.otf') format('opentype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Coolvetica rg';
+  src: url('/fonts/CoolveticaRg.otf') format('opentype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Coolvetica crammed rg';
+  src: url('/fonts/CoolveticaCrammedRg.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-rogue-red: #e01a1a;
+  --color-rogue-red-dark: #c41414;
+  --color-rogue-yellow: #ecff00;
+  --color-rogue-yellow-bright: #f2ff00;
+  --font-display: 'Prosa GT', sans-serif;
+  --font-cool: 'Coolvetica rg', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #e01a1a;
+    color: #ffffff;
+    font-size: 16px;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #e01a1a;
+    color: #ffffff;
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ecff00;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: 'Prosa GT', sans-serif;
+}
+
+.font-cool {
+  font-family: 'Coolvetica rg', sans-serif;
+}
+
+.font-body {
+  font-family: 'Quicksand', sans-serif;
+}
+
+/* Signature fixed-background curtain reveal for desktop flavor slides */
+.flavor-bg-fixed {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: 60% 50%;
+  background-attachment: fixed;
+  background-size: 490px;
+  border-bottom: 1px solid #ffffff;
+  pointer-events: none;
+}
+
+.flavor-bg-blood-orange {
+  background-image: url('/assets/flavor-orange.png');
+}
+
+.flavor-bg-blueberry {
+  background-image: url('/assets/flavor-blueberry.png');
+}
+
+.flavor-bg-strawberry {
+  background-image: url('/assets/flavor-strawberry.png');
+}
+
+@media (min-width: 1440px) {
+  .flavor-bg-fixed {
+    background-size: 588px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .flavor-bg-fixed {
+    background-size: 770px;
+  }
+}
+
+/* Brand logo inverted white treatment (matches source asset) */
+.rogue-logo-white {
+  filter: brightness(0) invert(1);
+}
+
+/* Hero entrance animation matching source feel */
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroJarEnter {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-rise-delay-1 {
+  animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-hero-jars {
+  animation: heroJarEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hero jar scroll-coupled tilt driven by Locomotive Scroll progress */
+.hero-jar-tilt-strawberry {
+  transform: rotate(calc(-10deg + var(--hero-progress, 0) * 10deg));
+  will-change: transform;
+}
+
+.hero-jar-tilt-blueberry {
+  transform: rotate(calc(-3deg + var(--hero-progress, 0) * -8deg));
+  will-change: transform;
+}
+
+.hero-jar-tilt-orange {
+  transform: rotate(calc(var(--hero-progress, 0) * 9deg));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-rise,
+  .animate-hero-rise-delay-1,
+  .animate-hero-rise-delay-2,
+  .animate-hero-jars {
+    animation: none;
+  }
+  .hero-jar-tilt-strawberry {
+    transform: rotate(-10deg);
+  }
+  .hero-jar-tilt-blueberry {
+    transform: rotate(-3deg);
+  }
+  .hero-jar-tilt-orange {
+    transform: none;
+  }
+}
+
+/* Press quote card skewed hover + exact alternating offsets */
+.press-card-1 {
+  transform: skew(0deg, -5deg);
+}
+.press-card-2 {
+  transform: skew(0deg, 3deg);
+}
+.press-card-3 {
+  transform: skew(-4deg, 0deg) rotate(-3deg);
+}
+.press-card-4 {
+  transform: skew(0deg, 3deg);
+}
+
+.press-logo-1 {
+  transform: skew(0deg, -5deg);
+}
+.press-logo-2 {
+  transform: skew(0deg, 3deg);
+}
+.press-logo-3 {
+  transform: skew(0deg, -4deg);
+}
+.press-logo-4 {
+  transform: skew(0deg, 3deg);
+}
+
+/* Fullscreen menu link hover */
+.menu-nav-link {
+  transition: letter-spacing 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), color 0.2s ease;
+}
+.menu-nav-link:hover {
+  letter-spacing: 3px;
+  color: #ecff00;
+}
