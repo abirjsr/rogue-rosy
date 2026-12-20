@@ -42,7 +42,6 @@ export function SubscriptionSection({ onOpenSubscribe }: SubscriptionSectionProp
 
   const tiltA = (1 - settle) * 5;
   const tiltB = (1 - settle) * -4;
-  const boxY = (1 - settle) * 32;
   const shiftX = (1 - settle) * 140;
 
   return (
@@ -50,7 +49,7 @@ export function SubscriptionSection({ onOpenSubscribe }: SubscriptionSectionProp
       id="Subscribe"
       ref={sectionRef}
       aria-labelledby="subscribe-heading"
-      className="relative w-full overflow-hidden bg-[#e01a1a] py-16 md:py-10"
+      className="relative w-full overflow-x-clip bg-[#e01a1a] py-16 md:py-10"
     >
       {/* Desktop / Tablet */}
       <div className="hidden sm:flex relative w-[95%] max-w-[1440px] mx-auto min-h-[760px] xl:min-h-[860px] flex-col justify-center">
@@ -77,8 +76,10 @@ export function SubscriptionSection({ onOpenSubscribe }: SubscriptionSectionProp
         </div>
 
         <div
-          className="pointer-events-none absolute top-[6%] xl:top-[9%] right-0 z-20 w-[340px] md:w-[440px] lg:w-[540px] xl:w-[630px] will-change-transform"
-          style={{ transform: `translate3d(0, ${boxY}px, 0)` }}
+          data-scroll
+          data-scroll-speed="0.16"
+          data-scroll-delay="0.11"
+          className="pointer-events-none absolute top-[18%] xl:top-[20%] right-0 z-20 w-[340px] md:w-[440px] lg:w-[540px] xl:w-[630px] will-change-transform"
         >
           <img
             src="/assets/subscription-box.png"
@@ -106,7 +107,12 @@ export function SubscriptionSection({ onOpenSubscribe }: SubscriptionSectionProp
           </div>
         </div>
 
-        <div className="w-full mt-10">
+        <div
+          data-scroll
+          data-scroll-speed="0.08"
+          data-scroll-enable-touch-speed
+          className="w-full mt-10 will-change-transform"
+        >
           <img
             src="/assets/subscription-box.png"
             alt="Rogue & Rosy monthly subscription box with three jam jars"
